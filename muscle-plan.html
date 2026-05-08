@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Muscle Building Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --card: #1e1e1e;
+    --accent: #e8ff47;
+    --accent2: #ff6b35;
+    --text: #f0f0f0;
+    --muted: #888;
+    --border: #2a2a2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 60px 24px 40px;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -20%;
+    width: 60%; height: 300px;
+    background: radial-gradient(ellipse, rgba(232,255,71,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 10vw, 88px);
+    line-height: 0.92;
+    letter-spacing: 1px;
+    color: var(--text);
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    margin-top: 20px;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 500px;
+  }
+
+  /* STATS */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 800px;
+    margin: 32px auto 0;
+    padding: 0 24px;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .stat-box .val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--accent);
+    display: block;
+  }
+  .stat-box .lbl {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* SECTION */
+  .section {
+    max-width: 800px;
+    margin: 48px auto 0;
+    padding: 0 24px;
+  }
+  .section-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  /* PHASE CARD */
+  .phase {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .phase::before {
+    content: attr(data-num);
+    position: absolute;
+    right: 24px; top: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(232,255,71,0.05);
+    line-height: 1;
+  }
+  .phase-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .phase-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 1px;
+  }
+  .phase-weeks {
+    font-size: 12px;
+    color: var(--accent);
+    background: rgba(232,255,71,0.1);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  .phase p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  /* DAY GRID */
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .day-cell {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 12px 8px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .day-cell.active { border-color: var(--accent); }
+  .day-cell.rest { border-color: var(--border); opacity: 0.5; }
+  .day-name {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .day-focus {
+    font-size: 10px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .day-cell.active .day-focus { color: var(--accent); font-weight: 600; }
+
+  /* WORKOUT TABLE */
+  .workout-block {
+    margin-top: 20px;
+  }
+  .workout-block h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: var(--accent2);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ex-table { width: 100%; border-collapse: collapse; }
+  .ex-table th {
+    text-align: left;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 8px 10px 0;
+  }
+  .ex-table td {
+    padding: 10px 8px 10px 0;
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .ex-table td:first-child { font-weight: 500; color: var(--text); }
+  .ex-table td:not(:first-child) { color: var(--muted); }
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .badge.db { background: rgba(255,107,53,0.15); color: var(--accent2); }
+  .badge.bw { background: rgba(232,255,71,0.1); color: var(--accent); }
+
+  /* PROGRESSION */
+  .prog-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .prog-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .prog-card h5 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .prog-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* DIET */
+  .diet-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+  .macro-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .macro-pill {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .macro-pill .macro-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--accent);
+  }
+  .macro-pill .macro-unit { font-size: 13px; color: var(--muted); }
+  .macro-pill .macro-name { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-top: 4px; }
+
+  .meal-list { list-style: none; }
+  .meal-item {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .meal-item:last-child { border-bottom: none; }
+  .meal-time {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    color: var(--accent2);
+    min-width: 70px;
+    padding-top: 2px;
+  }
+  .meal-content h5 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .meal-content p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .meal-kcal {
+    margin-left: auto;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--muted);
+    padding-top: 2px;
+    min-width: 60px;
+    text-align: right;
+  }
+
+  /* TIPS */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .tip-card {
+    background: var(--card);
+    border-left: 3px solid var(--accent);
+    padding: 14px 16px;
+    border-radius: 0 10px 10px 0;
+  }
+  .tip-card.orange { border-left-color: var(--accent2); }
+  .tip-card h5 { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .tip-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* MILESTONE */
+  .milestone-track {
+    display: flex;
+    gap: 0;
+    margin-top: 16px;
+    position: relative;
+  }
+  .milestone-track::before {
+    content: '';
+    position: absolute;
+    top: 20px; left: 20px; right: 20px;
+    height: 2px;
+    background: var(--border);
+  }
+  .milestone {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .ms-dot {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 2px solid var(--border);
+    margin: 0 auto 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .milestone:first-child .ms-dot { border-color: var(--accent); color: var(--accent); }
+  .milestone:nth-child(2) .ms-dot { border-color: var(--accent2); color: var(--accent2); }
+  .ms-label { font-size: 11px; color: var(--muted); line-height: 1.4; }
+  .ms-label strong { display: block; font-size: 12px; color: var(--text); margin-bottom: 2px; }
+
+  .footer {
+    text-align: center;
+    padding: 48px 24px 60px;
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .footer strong { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .day-grid { grid-template-columns: repeat(4, 1fr); }
+    .prog-grid, .tips-grid { grid-template-columns: 1fr; }
+    .macro-row { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="tag">27 • Male • Beginner</div>
+  <h1>BUILD.<br><span>STRONG.</span><br>EAT BIG.</h1>
+  <p class="hero-sub">A 12-week muscle building program designed around your 7.3kg dumbbells, bodyweight training, and a rice & eggs diet. Built for your ectomorph frame.</p>
+</div>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat-box"><span class="val">64.9<small style="font-size:16px">kg</small></span><span class="lbl">Current Weight</span></div>
+  <div class="stat-box"><span class="val">~68<small style="font-size:16px">kg</small></span><span class="lbl">Target (12wk)</span></div>
+  <div class="stat-box"><span class="val">2,800<small style="font-size:14px">kcal</small></span><span class="lbl">Daily Target</span></div>
+  <div class="stat-box"><span class="val">160<small style="font-size:14px">g</small></span><span class="lbl">Protein / Day</span></div>
+</div>
+
+<!-- TRAINING PLAN -->
+<div class="section">
+  <div class="section-label">The Program</div>
+  <div class="section-title">12-WEEK BATTLE PLAN</div>
+
+  <!-- PHASE 1 -->
+  <div class="phase" data-num="01">
+    <div class="phase-header">
+      <div class="phase-title">PHASE 1 — FOUNDATION</div>
+      <div class="phase-weeks">Weeks 1–4</div>
+    </div>
+    <p>Build the base. Focus on perfect form, building your push-up capacity from 10 to 20+, and getting your body used to training 4 days a week. Every rep counts — slow and controlled beats fast and sloppy.</p>
+
+    <div class="day-grid">
+      <div class="day-cell active"><div class="day-name">Mon</div><div class="day-focus">Push / Chest</div></div>
+      <div class="day-cell rest"><div class="day-name">Tue</div><div class="day-focus">Rest</div></div>
+      <div class="day-cell active"><div class="day-name">Wed</div><div class="day-focus">Pull / Back</div></div>
+      <div class="day-cell rest"><div class="day-name">Thu</div><div class="day-focus">Rest</div></div>
+      <div class="day-cell active"><div class="day-name">Fri</div><div class="day-focus">Legs / Core</div></div>
+      <div class="day-cell active"><div class="day-name">Sat</div><div class="day-focus">Full Body</div></div>
+      <div class="day-cell rest"><div class="day-name">Sun</div><div class="day-focus">Rest</div></div>
+    </div>
+
+    <div class="workout-block">
+      <h4>Monday — Push (Chest, Shoulders, Triceps)</h4>
+      <table class="ex-table">
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Rest</th></tr></thead>
+        <tbody>
+          <tr><td>Push-ups (full / knee) <span class="badge bw">BW</span></td><td>4 × max (stop at 8)</td><td>90s</td></tr>
+          <tr><td>DB Shoulder Press <span class="badge db">DB</span></td><td>3 × 10–12</td><td>90s</td></tr>
+          <tr><td>DB Lateral Raise <span class="badge db">DB</span></td><td>3 × 12–15</td><td>60s</td></tr>
+          <tr><td>Close-grip Push-up <span class="badge bw">BW</span></td><td>3 × max (stop 2 before failure)</td><td>90s</td></tr>
+          <tr><td>DB Overhead Tricep Ext <span class="badge db">DB</span></td><td>3 × 12</td><td>60s</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="workout-block">
+      <h4>Wednesday — Pull (Back, Biceps)</h4>
+      <table class="ex-table">
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Rest</th></tr></thead>
+        <tbody>
+          <tr><td>DB Bent-Over Row <span class="badge db">DB</span></td><td>4 × 10–12 each arm</td><td>90s</td></tr>
+          <tr><td>DB Reverse Fly <span class="badge db">DB</span></td><td>3 × 12–15</td><td>60s</td></tr>
+          <tr><td>DB Bicep Curl <span class="badge db">DB</span></td><td>3 × 12–15</td><td>60s</td></tr>
+          <tr><td>DB Hammer Curl <span class="badge db">DB</span></td><td>3 × 10</td><td>60s</td></tr>
+          <tr><td>Superman Hold <span class="badge bw">BW</span></td><td>3 × 30s hold</td><td>45s</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="workout-block">
+      <h4>Friday — Legs & Core</h4>
+      <table class="ex-table">
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Rest</th></tr></thead>
+        <tbody>
+          <tr><td>DB Goblet Squat <span class="badge db">DB</span></td><td>4 × 12–15</td><td>90s</td></tr>
+          <tr><td>DB Romanian Deadlift <span class="badge db">DB</span></td><td>3 × 12</td><td>90s</td></tr>
+          <tr><td>Reverse Lunges <span class="badge bw">BW</span></td><td>3 × 10 each leg</td><td>60s</td></tr>
+          <tr><td>Plank <span class="badge bw">BW</span></td><td>3 × 30–45s</td><td>45s</td></tr>
+          <tr><td>Calf Raises (DB in hands) <span class="badge db">DB</span></td><td>3 × 20</td><td>45s</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="workout-block">
+      <h4>Saturday — Full Body Compound</h4>
+      <table class="ex-table">
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Rest</th></tr></thead>
+        <tbody>
+          <tr><td>Push-up × Squat superset <span class="badge bw">BW</span></td><td>4 × (8 push / 15 squat)</td><td>2min</td></tr>
+          <tr><td>DB Thruster (squat to press) <span class="badge db">DB</span></td><td>3 × 10</td><td>90s</td></tr>
+          <tr><td>DB Renegade Row <span class="badge db">DB</span></td><td>3 × 6–8 each arm</td><td>90s</td></tr>
+          <tr><td>Mountain Climbers <span class="badge bw">BW</span></td><td>3 × 30s</td><td>45s</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase" data-num="02">
+    <div class="phase-header">
+      <div class="phase-title">PHASE 2 — OVERLOAD</div>
+      <div class="phase-weeks">Weeks 5–8</div>
+    </div>
+    <p>Push harder. Increase volume and intensity. By now you should be hitting 15–20 push-ups. Add slow eccentrics (3s down), pause reps, and increase sets. Expect to feel real soreness here — that's muscle being built.</p>
+
+    <div class="prog-grid">
+      <div class="prog-card">
+        <h5>Key Changes</h5>
+        <p>Add 1 extra set to all main lifts. Introduce 3-second eccentric (slow lowering phase) on push-ups and rows. Add 1 day of active recovery (15-min walk).</p>
+      </div>
+      <div class="prog-card">
+        <h5>Push-Up Goal</h5>
+        <p>Target 15–25 consecutive push-ups by Week 8. Use incline push-ups for extra volume after your max sets. Push to 4 × max every Monday.</p>
+      </div>
+    </div>
+
+    <div class="workout-block">
+      <h4>Additional Phase 2 Exercises</h4>
+      <table class="ex-table">
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Archer Push-up <span class="badge bw">BW</span></td><td>3 × 5 each side</td><td>Trains unilateral strength</td></tr>
+          <tr><td>DB Floor Press <span class="badge db">DB</span></td><td>4 × 10</td><td>Replaces shoulder press on Push day</td></tr>
+          <tr><td>Bulgarian Split Squat <span class="badge bw">BW</span></td><td>3 × 10 each</td><td>Replaces lunges on Leg day</td></tr>
+          <tr><td>DB Concentration Curl <span class="badge db">DB</span></td><td>3 × 12</td><td>Added to Pull day</td></tr>
+          <tr><td>Hollow Body Hold <span class="badge bw">BW</span></td><td>3 × 20s</td><td>Core progression from plank</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase" data-num="03">
+    <div class="phase-header">
+      <div class="phase-title">PHASE 3 — DENSITY</div>
+      <div class="phase-weeks">Weeks 9–12</div>
+    </div>
+    <p>Turn up the heat. Reduce rest, increase density. Focus on muscle-mind connection. You should be hitting 25+ push-ups, doing pistol squat negatives, and feeling genuinely strong. Final 2 weeks: deload slightly to allow muscle recovery and visible gains to show.</p>
+
+    <div class="prog-grid">
+      <div class="prog-card">
+        <h5>Training Style</h5>
+        <p>Switch to circuit-style on Saturday. Superset push/pull pairs to increase metabolic stress. Rest periods drop to 60s for isolation exercises.</p>
+      </div>
+      <div class="prog-card">
+        <h5>Weeks 11–12: Deload</h5>
+        <p>Drop to 3 days, cut sets by 30%, keep intensity. This is when your muscles consolidate. Sleep 8hrs, eat at target, and you'll wake up looking bigger.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESSION -->
+<div class="section">
+  <div class="section-label">Progressive Overload</div>
+  <div class="section-title">HOW TO KEEP GROWING</div>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <h5>Push-up Progression</h5>
+      <p>When you can do 3×12 comfortably, move to the harder variant: standard → wide → diamond → archer → decline. Never plateau.</p>
+    </div>
+    <div class="tip-card orange">
+      <h5>Dumbbell Limits</h5>
+      <p>7.3kg feels light for rows but right for laterals. Fix this: slow the eccentric, pause at peak, or increase reps to 20+ before thinking about heavier weights.</p>
+    </div>
+    <div class="tip-card">
+      <h5>Track Everything</h5>
+      <p>Write down every set, every rep, every weight. You need to beat last week's numbers somewhere — even by 1 rep. This is the law of progressive overload.</p>
+    </div>
+    <div class="tip-card orange">
+      <h5>Rest & Sleep</h5>
+      <p>You're an ectomorph — you burn fast and recover slower. 7–8 hours of sleep is non-negotiable. Muscle is built at rest, not in the gym.</p>
+    </div>
+  </div>
+</div>
+
+<!-- DIET -->
+<div class="section">
+  <div class="section-label">Nutrition</div>
+  <div class="section-title">RICE, EGGS & GAINS</div>
+
+  <div class="diet-section">
+    <div class="macro-row">
+      <div class="macro-pill">
+        <div class="macro-val">2,800</div>
+        <div class="macro-unit">kcal/day</div>
+        <div class="macro-name">Total Calories</div>
+      </div>
+      <div class="macro-pill">
+        <div class="macro-val">160g</div>
+        <div class="macro-unit">per day</div>
+        <div class="macro-name">Protein</div>
+      </div>
+      <div class="macro-pill">
+        <div class="macro-val">380g</div>
+        <div class="macro-unit">per day</div>
+        <div class="macro-name">Carbs (Rice)</div>
+      </div>
+    </div>
+
+    <ul class="meal-list">
+      <li class="meal-item">
+        <div class="meal-time">7:00 AM</div>
+        <div class="meal-content">
+          <h5>Breakfast — Egg Power Bowl</h5>
+          <p>4 whole eggs scrambled + 1 cup cooked white rice + pinch of salt + cooking oil. Optional: add soy sauce or chili sauce for flavor.</p>
+        </div>
+        <div class="meal-kcal">~560<br><small style="font-size:10px;color:#666">kcal</small></div>
+      </li>
+      <li class="meal-item">
+        <div class="meal-time">10:30 AM</div>
+        <div class="meal-content">
+          <h5>Snack — Boiled Eggs</h5>
+          <p>3 hard-boiled eggs. Easy, portable, protein-dense. Eat 2 if not hungry, but aim for protein every 3–4 hours.</p>
+        </div>
+        <div class="meal-kcal">~225<br><small style="font-size:10px;color:#666">kcal</small></div>
+      </li>
+      <li class="meal-item">
+        <div class="meal-time">1:00 PM</div>
+        <div class="meal-content">
+          <h5>Lunch — Big Rice + Eggs</h5>
+          <p>1.5 cups cooked rice + 3 fried eggs in oil. This is your biggest carb meal — fuels your afternoon and pre-workout energy. Add any veggies you have access to.</p>
+        </div>
+        <div class="meal-kcal">~650<br><small style="font-size:10px;color:#666">kcal</small></div>
+      </li>
+      <li class="meal-item">
+        <div class="meal-time">4:00 PM</div>
+        <div class="meal-content">
+          <h5>Pre-Workout — Rice Snack</h5>
+          <p>½ cup cooked rice + 2 boiled eggs, 45–60 min before training. Simple carbs for energy, protein to protect muscle during workout.</p>
+        </div>
+        <div class="meal-kcal">~350<br><small style="font-size:10px;color:#666">kcal</small></div>
+      </li>
+      <li class="meal-item">
+        <div class="meal-time">7:00 PM</div>
+        <div class="meal-content">
+          <h5>Post-Workout Dinner — Recovery Bowl</h5>
+          <p>1.5 cups cooked rice + 4 eggs (any style) immediately after training or within 1 hour. This window is critical — eat within 30 mins of finishing workout if possible.</p>
+        </div>
+        <div class="meal-kcal">~650<br><small style="font-size:10px;color:#666">kcal</small></div>
+      </li>
+      <li class="meal-item">
+        <div class="meal-time">9:30 PM</div>
+        <div class="meal-content">
+          <h5>Before Bed — Slow Protein</h5>
+          <p>2–3 whole eggs (boiled or fried). Eggs contain casein-like slow-digesting protein. Eating before bed feeds your muscles through the night.</p>
+        </div>
+        <div class="meal-kcal">~210<br><small style="font-size:10px;color:#666">kcal</small></div>
+      </li>
+    </ul>
+
+    <div style="margin-top:20px;padding:16px;background:rgba(232,255,71,0.05);border:1px solid rgba(232,255,71,0.15);border-radius:10px;">
+      <p style="font-size:13px;color:var(--muted);line-height:1.7;"><strong style="color:var(--accent)">Daily Egg Count: ~16 eggs</strong> — This is intentional. Whole eggs are one of the best muscle-building foods: ~6g protein, ~5g fat, vitamins B12, D, and choline. Your total daily protein hits ~160g which is exactly 2.5g/kg bodyweight — ideal for building muscle as an ectomorph. If cost is a concern, reduce to 12 eggs and add any other protein source available (beans, fish, chicken).</p>
+    </div>
+  </div>
+
+  <div class="tips-grid" style="margin-top:16px;">
+    <div class="tip-card">
+      <h5>Cooking Oil Matters</h5>
+      <p>Fry eggs in oil — this adds ~100–120 kcal per meal and is essential for hitting your calorie target as an ectomorph who struggles to eat enough.</p>
+    </div>
+    <div class="tip-card orange">
+      <h5>Hydration</h5>
+      <p>Drink 3–3.5 liters of water daily. Add a pinch of salt to water or meals — it helps with muscle function and retention of fluids during training.</p>
+    </div>
+    <div class="tip-card">
+      <h5>White vs Brown Rice</h5>
+      <p>White rice is fine and better for easy digestion around workouts. Brown rice can be used at lunch for more fiber. Don't overthink it.</p>
+    </div>
+    <div class="tip-card orange">
+      <h5>Eating Enough is Your #1 Job</h5>
+      <p>As an ectomorph, under-eating is your biggest enemy. If you're not gaining 0.25–0.5kg per week, eat more rice. Add an extra egg. It's that simple.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MILESTONES -->
+<div class="section">
+  <div class="section-label">What to Expect</div>
+  <div class="section-title">YOUR 12-WEEK MILESTONES</div>
+
+  <div class="milestone-track">
+    <div class="milestone">
+      <div class="ms-dot">W4</div>
+      <div class="ms-label"><strong>Foundation Built</strong>15–20 push-ups, routines locked in, +1kg bodyweight</div>
+    </div>
+    <div class="milestone">
+      <div class="ms-dot">W8</div>
+      <div class="ms-label"><strong>Visible Change</strong>Arms & shoulders noticeably fuller, 20–25 push-ups, +2kg</div>
+    </div>
+    <div class="milestone">
+      <div class="ms-dot">W10</div>
+      <div class="ms-label"><strong>Real Strength</strong>25+ push-ups, strong rows, posture improved, +3kg</div>
+    </div>
+    <div class="milestone">
+      <div class="ms-dot">W12</div>
+      <div class="ms-label"><strong>Transformed</strong>~68kg, defined upper body, strong legs, new baseline</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <p><strong>Consistency beats perfection.</strong> Missing one workout is fine. Missing a week is recoverable. Quitting is the only real failure.<br><br>Built for: 5'9" · 64.9kg · 27yrs · Ectomorph frame · Home training</p>
+</div>
+
+</body>
+</html>
